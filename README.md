@@ -1,9 +1,9 @@
-# CMake Python build
+# CMake Python superbuild
 
 Build recent version of
 [Python from source](https://www.python.org/downloads/source/)
 and Python prerequisite libraries using CMake ExternalProject and Autotools.
-Tested with Python 3.11 ... 3.15 and newer.
+Tested with Python 3.11 ... 3.15.
 
 This project is a thin use of CMake ExternalProject to build Python via Python project's Autotools scripts.
 We must use ExternalProject instead of FetchContent because non-CMake packages may post-process the binary files and so FetchContent isn't suitable as we need the install step for the prerequisitess before Python.
@@ -84,10 +84,10 @@ Optionally, select Python release, version, *or* URL like:
 `-Dpython_release="3.15"`
 : select Python release to build, e.g. 3.15.
 
-`-Dpython_version="3.15.0b2"`
+`-Dpython_version="3.15.0rc2"`
 : select Python Git tag to build.
 
-`-Dpython_url="https://www.python.org/ftp/python/3.15.0/Python-3.15.0b2.tar.xz"`
+`-Dpython_url="https://www.python.org/ftp/python/3.15.0/Python-3.15.0rc2.tar.xz"`
 : URL is automatically determined from the version, but can be overridden.
 
 ## Why?
@@ -109,15 +109,12 @@ A separate CMake script for Windows-only that downloads and extracts a standalon
 Tested on Linux and MacOS with compilers including:
 
 * Apple Clang
-* Linux: GCC 4.8 and newer
+* Linux: GCC
 * Windows: Visual Studio 2022 and newer - Python 3.15 or newer is required for Visual Studio 2026
-
-The CMakeLists.txt automatically forces "clang" on MacOS and "gcc" on Linux.
-This seemed to be the most robust choice, as Autotools failed to configure with choices like "gcc-*version*" and Intel "icx" took 100x longer than GCC to build.
 
 ## Prereqs
 
-Some low level prereqs aren't built by this project:
+Some low level prereqs aren't built by this superbuild:
 
 * libtool: `dnf install libtool` or `brew install libtool-bin` or `apt install libtool-bin`
 * libssl: requires Perl, `dnf install perl` or `brew install perl` for FindBin.pm
