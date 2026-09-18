@@ -46,14 +46,14 @@ To find the necessary bits, look in configure.ac and config.log.
 Checked 112 modules (34 built-in, 73 shared, 1 n/a on linux-x86_64, 0 disabled, 4 missing, 0 failed on import)
 ```
 
-or on macOS:
+macOS for Python 3.15:
 
 ```
 The necessary bits to build these optional modules were not found:
 _gdbm
 To find the necessary bits, look in configure.ac and config.log.
 
-Checked 114 modules (36 built-in, 77 shared, 0 n/a on macosx-26.0-arm64, 0 disabled, 1 missing, 0 failed on import)
+Checked 116 modules (37 built-in, 78 shared, 0 n/a on macosx-27.0-arm64, 0 disabled, 1 missing, 0 failed on import)
 ```
 
 ### Options
