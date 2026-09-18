@@ -8,6 +8,8 @@ if(find_expat)
   endif()
 endif()
 
+message(STATUS "Building Expat ${expat_version} from ${expat_url}")
+
 set(expat_args
 -DEXPAT_BUILD_DOCS:BOOL=false
 -DEXPAT_BUILD_EXAMPLES:BOOL=false

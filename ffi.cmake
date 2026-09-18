@@ -14,7 +14,7 @@ if(find_ffi)
 endif()
 
 set(FFI_FOUND false)
-message(STATUS "Building FFI ${ffi_version} from ${ffi_url} to be compatible with Python ${python_version}")
+message(STATUS "Building FFI ${ffi_version} from ${ffi_url}")
 
 if(NOT LIBTOOL_EXECUTABLE)
   message(FATAL_ERROR "building FFI needs libtool executable. Package name:

@@ -13,6 +13,8 @@ if(ssl_version VERSION_LESS 3)
   message(FATAL_ERROR "OpenSSL version 3 or later is required by Python >= 3.11.")
 endif()
 
+message(STATUS "Building OpenSSL ${ssl_version} from ${ssl_url}")
+
 set(ssl_config_args
 --openssldir=${CMAKE_INSTALL_PREFIX}
 --prefix=${CMAKE_INSTALL_PREFIX}

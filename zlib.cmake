@@ -7,6 +7,8 @@ if(find_zlib)
   endif()
 endif()
 
+message(STATUS "Building zlib ${zlib_version} from ${zlib_url}")
+
 set(zlib_cmake_args
 -DZLIB_COMPAT:BOOL=on
 -DZLIB_ENABLE_TESTS:BOOL=off

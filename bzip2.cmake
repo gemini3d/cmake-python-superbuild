@@ -8,8 +8,8 @@ if(find_bzip2)
   endif()
 endif()
 
+message(STATUS "Building bzip2 ${bzip2_version} from ${bzip2_url}")
 
-# build
 ExternalProject_Add(bzip2
 URL ${bzip2_url}
 CONFIGURE_COMMAND ""

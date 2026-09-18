@@ -9,6 +9,8 @@ if(find_lzma)
   endif()
 endif()
 
+message(STATUS "Building xz ${lzma_version} from ${lzma_url}")
+
 set(xz_cmake_args
 -DXZ_DOC:BOOL=false
 -DBUILD_TESTING:BOOL=false
