@@ -74,6 +74,12 @@ string(JSON ffi_version GET ${json} "ffi")
 string(JSON lzma_version GET ${json} "lzma")
 
 # https://github.com/openssl/openssl/releases
+# Python 3.15 can use OpenSSL 4.0
+# https://github.com/python/cpython/issues/156369
+# Python 3.14 doesn't yet support OpenSSL 4.0
+# https://github.com/python/cpython/pull/149783
+# Python 3.15 wasn't yet ready for OpenSSL 4.1
+# https://github.com/python/cpython/issues/160823
 if(python_version VERSION_LESS "3.15")
   string(JSON ssl_version GET ${json} "ssl" "3.5")
 else()
