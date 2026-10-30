@@ -7,7 +7,7 @@ option(find_bzip2 "search for bzip2" ${find})
 option(find_expat "search for expat" ${find})
 option(find_ffi "search for ffi" ${find})
 option(find_lzma "search for lzma" ${find})
-option(find_ssl "search for OpenSSL" ${find})
+option(find_ssl "search for OpenSSL" on)
 option(find_zlib "search for zlib" ${find})
 
 # https://github.com/python/cpython/blob/main/Tools/jit/README.md

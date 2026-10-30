@@ -3,7 +3,7 @@
 Build recent version of
 [Python from source](https://www.python.org/downloads/source/)
 and Python prerequisite libraries using CMake ExternalProject and Autotools.
-Tested with Python 3.11 ... 3.15.
+Tested with Python 3.11 ... 3.16.
 
 This project is a thin use of CMake ExternalProject to build Python via Python project's Autotools scripts.
 We must use ExternalProject instead of FetchContent because non-CMake packages may post-process the binary files and so FetchContent isn't suitable as we need the install step for the prerequisitess before Python.
@@ -19,6 +19,14 @@ The prerequisites that are auto-built if needed include:
 
 ## Build
 
+One-step build and test:
+
+```sh
+cmake --workflow default
+```
+
+To have more fine-grained control over the build and installation, use the following commands:
+
 ```sh
 cmake -B build --install-prefix=$HOME/python-local
 
@@ -29,6 +37,12 @@ Optional: check that Python built-in libraries are working:
 
 ```sh
 ctest --test-dir build -V
+```
+
+Install to the desired location
+
+```sh
+cmake --install build
 ```
 
 That makes binaries including: ~/python-local/bin/[python3,pip3].
