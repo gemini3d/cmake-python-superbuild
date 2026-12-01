@@ -107,22 +107,36 @@ set_property(TEST PythonVersion PROPERTY PASS_REGULAR_EXPRESSION "Python ${pytho
 add_test(NAME ctypes
   COMMAND ${python_exe} -c "
 import ctypes
+import time
+
 lib = ctypes.CDLL(None)  # Load libc
 
 t = lib.time(None)
 assert isinstance(t, int)
-print('ctypes successfully called libc.time() ->', t)
+tdiff = abs(t - int(time.time()))
+assert tdiff <= 1, f\"time differed between Python time.time() and libc.time() by {tdiff} seconds\"
 "
 )
 
+add_test(NAME uuid
+COMMAND ${python_exe} -c "import uuid; assert(uuid.uuid4() != uuid.UUID(int=0))"
+)
+
 add_test(NAME decimal
-COMMAND ${python_exe} -c "import decimal; print(decimal.__version__)"
+COMMAND ${python_exe} -c "import decimal, math; print(decimal.Decimal(math.pi))"
+)
+
+add_test(NAME sqlite3
+COMMAND ${python_exe} -c "import sqlite3; conn = sqlite3.connect(':memory:'); c = conn.cursor(); c.execute('CREATE TABLE test (id INTEGER)'); c.execute('INSERT INTO test (id) VALUES (1)'); conn.commit(); c.execute('SELECT id FROM test'); assert c.fetchone()[0] == 1"
 )
 
 # https://docs.python.org/3/library/pyexpat.html
 add_test(NAME expat
-COMMAND ${python_exe} -c "import xml.parsers.expat; p = xml.parsers.expat.ParserCreate(); p.Parse('<?xml version=\"1.0\"?>')"
+COMMAND ${python_exe} -c "import xml.parsers.expat; print(xml.parsers.expat.EXPAT_VERSION)"
 )
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "4.2")
+  set_property(TEST expat PROPERTY PASS_REGULAR_EXPRESSION expat_${expat_version})
+endif()
 
 # https://docs.python.org/3/library/lzma.html
 add_test(NAME lzma
@@ -144,6 +158,9 @@ COMMAND ${python_exe} -c "import zlib; t = b'Hi'; assert t == zlib.decompress(zl
 add_test(NAME zstd
 COMMAND ${python_exe} -c "import compression.zstd; t = b'Hi'; assert t == compression.zstd.decompress(compression.zstd.compress(t))"
 )
+if(python_version VERSION_LESS "3.14")
+  set_property(TEST zstd PROPERTY DISABLED true)
+endif()
 
 # https://docs.python.org/3/library/ssl.html
 add_test(NAME SSL COMMAND ${python_exe} -c "import ssl; print(ssl.OPENSSL_VERSION)")

@@ -3,6 +3,7 @@
 if(find_expat)
   find_package(EXPAT)
   if(EXPAT_FOUND)
+    set(expat_version ${EXPAT_VERSION})
     add_custom_target(expat)
     return()
   endif()
