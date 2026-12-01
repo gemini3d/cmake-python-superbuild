@@ -48,16 +48,15 @@ cmake --install build
 That makes binaries including: ~/python-local/bin/[python3,pip3].
 If the system has graphical capabilities, this built Python will work with Matplotlib, etc.
 
-Typical config log for Linux (just before install step) is like the following.
-In particular, lzma, ssl, or ctypes should not be missing.
+Typical config log for Linux with Python 3.15 just before install step is like the following.
+In particular, lzma, ssl, zstd, and ctypes should not be missing.
 
 ```
 The necessary bits to build these optional modules were not found:
-_dbm                      _gdbm                     _tkinter
-readline
+_dbm                  _gdbm                 _tkinter
 To find the necessary bits, look in configure.ac and config.log.
 
-Checked 112 modules (34 built-in, 73 shared, 1 n/a on linux-x86_64, 0 disabled, 4 missing, 0 failed on import)
+Checked 116 modules (37 built-in, 75 shared, 1 n/a on linux-aarch64, 0 disabled, 3 missing, 0 failed on import)
 ```
 
 macOS for Python 3.15:
@@ -98,10 +97,10 @@ Optionally, select Python release, version, *or* URL like:
 `-Dpython_release="3.15"`
 : select Python release to build, e.g. 3.15.
 
-`-Dpython_version="3.15.0rc2"`
+`-Dpython_version="3.16.0a2"`
 : select Python Git tag to build.
 
-`-Dpython_url="https://www.python.org/ftp/python/3.15.0/Python-3.15.0rc2.tar.xz"`
+`-Dpython_url="https://www.python.org/ftp/python/3.16.0/Python-3.16.0a2.tar.xz"`
 : URL is automatically determined from the version, but can be overridden.
 
 ## Why?
