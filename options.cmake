@@ -74,6 +74,8 @@ string(JSON ffi_version GET ${json} "ffi")
 string(JSON lzma_version GET ${json} "lzma")
 
 # https://github.com/openssl/openssl/releases
+# OpenSSL 3.6 is EOL
+#
 # Python 3.15 can use OpenSSL 4.0
 # https://github.com/python/cpython/issues/156369
 # Python 3.14 doesn't yet support OpenSSL 4.0
